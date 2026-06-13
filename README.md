@@ -48,6 +48,29 @@ PORT=9000 npm run serve
 PORT=9000 npm run stop
 ```
 
+## 在线预览 / 部署到 GitHub Pages
+
+仓库已配置 GitHub Actions：每次 `push` 到 `main` 分支会自动构建并发布到 GitHub Pages。
+
+线上地址（启用 Pages 后生效）：
+
+> https://youngdoo.github.io/solar-earth-scene-foundation/
+
+构建流程：
+
+```bash
+npm run build
+# 生成 ./dist/ —— 静态站点（index.html + src/，不含 node_modules）
+```
+
+`build` 脚本会：
+
+1. 把 `index.html`、`src/` 复制到 `dist/`。
+2. 把 `index.html` 中的 import map 改写为 [esm.sh](https://esm.sh) CDN 形式（`three`、`three/addons/`、`topojson-client` 都从 CDN 加载），所以 `dist/` 不依赖本地 `node_modules`。
+3. 写入 `.nojekyll` 标记，避免 GitHub Pages 把以下划线开头的文件忽略掉。
+
+首次启用 Pages：仓库 Settings → Pages → Source 选 **GitHub Actions**，下次 push 即可触发部署。访问者浏览器需要能联到 `esm.sh`（国内一般可达；如不通可在 `build.cjs` 里把 import map 切换到 unpkg 或带本地 vendor 文件）。
+
 ## 常用操作
 
 - `太阳系尺度`：跳转到以太阳为中心、包含主要行星轨道的远景。
@@ -81,6 +104,8 @@ PORT=9000 npm run stop
 - `src/timeControls.js`：北京时间格式化和时间模式映射。
 - `dev-server.cjs`：本地静态开发服务器；启动时把 PID 写入 `.dev-server.pid`，退出/收到信号时自动清理。
 - `stop-server.cjs`：`npm run stop` 调用，读取 `.dev-server.pid` 结束 dev server；找不到 PID 文件时自动 fallback 到端口扫描。
+- `build.cjs`：`npm run build` 调用，把源码复制到 `dist/` 并把 import map 改写为 esm.sh CDN，用于 GitHub Pages 等静态托管。
+- `.github/workflows/pages.yml`：GitHub Actions，每次 push 到 `main` 会运行 `npm ci && npm run build` 并把 `dist/` 部署到 GitHub Pages。
 
 ## 扩展示例
 

@@ -6,7 +6,8 @@
   "scripts": {
     "serve": "node dev-server.cjs",
     "stop": "node stop-server.cjs",
-    "check": "node --check dev-server.cjs && node --check stop-server.cjs && node --check src/main.js && node --check src/cityLocations.js && node --check src/scene/AppScene.js && node --check src/scene/registry.js && node --check src/scene/astro.js && node --check src/scene/celestialData.js && node --check src/scene/EarthTerrainLayer.js && node --check src/timeControls.js",
+    "build": "node build.cjs",
+    "check": "node --check dev-server.cjs && node --check stop-server.cjs && node --check build.cjs && node --check src/main.js && node --check src/cityLocations.js && node --check src/scene/AppScene.js && node --check src/scene/registry.js && node --check src/scene/astro.js && node --check src/scene/celestialData.js && node --check src/scene/EarthTerrainLayer.js && node --check src/timeControls.js",
     "test": "node --test tests/*.js tests/*.mjs test/*.js"
   },
   "dependencies": {
