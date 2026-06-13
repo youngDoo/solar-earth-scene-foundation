@@ -1,0 +1,35 @@
+# 依赖（克隆后用 `npm install` 恢复）
+node_modules/
+
+# 运行时产物
+.dev-server.pid
+
+# 日志 / 缓存
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+.npm/
+.cache/
+
+# 环境变量
+.env
+.env.*
+!.env.example
+
+# 编辑器 / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 构建输出（预留）
+dist/
+build/
+coverage/

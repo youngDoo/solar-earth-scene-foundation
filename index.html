@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>在线地球 / 太阳系模拟 - 实时昼夜光照</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23020f2a'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%232d77ff'/%3E%3Cellipse cx='32' cy='32' rx='29' ry='10' fill='none' stroke='%2378c7ff' stroke-width='3'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js",
+          "three/addons/": "./node_modules/three/examples/jsm/",
+          "topojson-client": "./node_modules/topojson-client/src/index.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main id="app" aria-label="在线地球与太阳系实时昼夜光照模拟">
+      <canvas id="scene-canvas" aria-label="三维场景画布"></canvas>
+
+      <section class="hud hud-left" aria-label="场景说明">
+        <div class="hud-left-header">
+          <div>
+            <p class="eyebrow">Real-time solar lighting</p>
+            <h1>实时地球昼夜 / 太阳系模拟</h1>
+          </div>
+          <label class="switch hud-display-switch">
+            <input id="left-card-display-toggle" type="checkbox" checked aria-controls="left-card-details" />
+            <span>显示</span>
+          </label>
+        </div>
+        <div id="left-card-details" class="hud-details">
+          <p>
+            展示太阳、水星、金星、地球、火星、木星、土星、天王星、海王星的相对位置、轨道和大小关系；同时保留真实时间驱动的地球昼夜光照。
+          </p>
+          <div class="button-row" aria-label="相机快捷操作">
+            <button id="btn-solar" type="button">太阳系尺度</button>
+            <button id="btn-earth" type="button">地球视角</button>
+          </div>
+          <label class="field-control inline">
+            <span>半径/轨道比例</span>
+            <select id="scale-select" aria-label="选择星体半径和轨道距离比例">
+              <option value="visualization">可视化增强比例</option>
+              <option value="realistic">近真实折中比例</option>
+            </select>
+          </label>
+          <form id="city-highlight-form" class="city-highlight-form" aria-label="城市位置高亮">
+            <label class="field-control">
+              <span>城市定位红色呼吸灯</span>
+              <input id="city-search" type="search" list="city-options" placeholder="输入或选择城市，例如：北京 / London" autocomplete="off" />
+            </label>
+            <datalist id="city-options"></datalist>
+            <div class="button-row compact">
+              <button id="btn-highlight-city" type="submit">定位城市</button>
+              <button id="btn-clear-city" type="button">清除</button>
+            </div>
+            <p id="city-highlight-status" class="city-highlight-status" aria-live="polite">未选择城市</p>
+          </form>
+          <div class="time-controls" aria-label="时间控制">
+            <button data-time-mode="realtime" type="button" aria-pressed="true">真实时间</button>
+            <button id="pause-toggle" type="button" aria-pressed="false">暂停</button>
+            <label class="field-control inline">
+              <span>时间倍率</span>
+              <select id="time-scale" aria-label="选择模拟时间倍率">
+                <option value="1">真实时间 1×</option>
+                <option value="60">60×</option>
+                <option value="3600">3600×</option>
+                <option value="86400">一天/秒</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="hud hud-right" aria-label="调试与实时状态面板">
+        <div class="panel-title">
+          <span>Display</span>
+          <label class="switch">
+            <input id="labels-toggle" type="checkbox" checked />
+            <span>星体标签</span>
+          </label>
+        </div>
+        <div class="panel-title secondary">
+          <span>Debug</span>
+          <label class="switch">
+            <input id="debug-toggle" type="checkbox" checked />
+            <span>显示</span>
+          </label>
+        </div>
+        <dl id="stats-panel" class="stats-panel">
+          <div><dt>FPS</dt><dd id="stat-fps">--</dd></div>
+          <div><dt>Draw calls</dt><dd id="stat-calls">--</dd></div>
+          <div><dt>Camera distance</dt><dd id="stat-distance">--</dd></div>
+          <div><dt>Bodies</dt><dd id="stat-bodies">--</dd></div>
+          <div><dt>比例模式</dt><dd id="stat-scale">--</dd></div>
+          <div><dt>模拟时间</dt><dd id="stat-sim-time">--</dd></div>
+          <div><dt>时间倍率</dt><dd id="stat-time-scale">--</dd></div>
+          <div><dt>太阳直射点</dt><dd id="stat-subsolar">--</dd></div>
+        </dl>
+        <p class="hint">快捷键：L 切换星体标签，D 切换调试，R 重置视角，空格暂停/继续</p>
+      </section>
+
+      <div class="beijing-clock" id="beijing-clock" aria-live="polite">----</div>
+
+      <div class="scale-strip" aria-hidden="true">
+        <span>night side</span>
+        <i></i>
+        <span>sunlit side</span>
+      </div>
+    </main>
+
+    <noscript>此页面需要启用 JavaScript 才能运行 WebGL 三维场景。</noscript>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
