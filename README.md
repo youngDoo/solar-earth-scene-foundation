@@ -159,3 +159,14 @@ npm test
 - 地球昼夜和行星轨道为演示级天文近似，不考虑岁差、章动、椭圆轨道摄动等高精度因素；太阳系布局为日心可视化布局，地球近景光照方向按太阳到地球的日心方位角结合真实太阳赤纬计算，并通过地球贴图自转对齐国家经度与昼夜状态。
 - 国家边界数据来自 CDN；网络不可用时会退化为经纬网格 fallback。
 - 当前没有完整移动端手势专项测试；CSS 已做窄屏布局适配，但复杂交互仍建议桌面浏览器体验。
+
+## 许可
+
+本项目代码以 [MIT License](./LICENSE) 发布，© 2026 youngDoo。
+
+第三方依赖各自遵循其自身许可（均与 MIT 兼容）：
+
+- [three.js](https://github.com/mrdoob/three.js)（MIT）
+- [topojson-client](https://github.com/topojson/topojson-client)（ISC）
+- [world-atlas](https://github.com/topojson/world-atlas)（ISC，运行时 CDN 加载的国家边界数据）
+

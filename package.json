@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "license": "MIT",
+  "author": "youngDoo",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/youngDoo/solar-earth-scene-foundation.git"
+  },
   "scripts": {
     "serve": "node dev-server.cjs",
     "stop": "node stop-server.cjs",
